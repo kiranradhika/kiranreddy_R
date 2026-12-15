@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#FF8A3D"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kiran Websites">
 <title>Websites and apps for Bengaluru shops</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -39,8 +40,9 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.05;text-wrap:balan
 </style>
 <header class="top">
   <div class="brand">Kiran Reddy R<small>Websites and apps for local shops · Bengaluru</small></div>
-  <a class="btn wa" href="https://wa.me/919108836977?text=Hi%20Kiran%2C%20I%20saw%20your%2030%20sample%20websites.%20I%20want%20one%20for%20my%20shop.">WhatsApp 91088 36977</a>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="install" style="display:none">Install app</button><a class="btn wa" href="https://wa.me/919108836977?text=Hi%20Kiran%2C%20I%20saw%20your%2030%20sample%20websites.%20I%20want%20one%20for%20my%20shop.">WhatsApp 91088 36977</a></div>
 </header>
+<p id="ioshint" style="display:none;margin:0;padding:10px max(5vw,16px);background:var(--card);border-bottom:1px solid var(--line);font-size:14px">To install on iPhone: tap Share, then “Add to Home Screen”.</p>
 <section class="band"><div class="wrap hero">
   <div>
     <h1>Your shop online for ₹1,999. <span>Pick a look from 30 samples.</span></h1>
@@ -160,6 +162,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&view.classList.cont
 renderChips();renderGrid();
 document.getElementById('heroframe').src=blobUrl('demos/mallige-tiffin-room.html');
 }
+</script>
+<script>
+{let dp;const b=document.getElementById('install');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.style.display='inline-flex'});
+b.addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;b.style.display='none'});
+const ios=/iphone|ipad/i.test(navigator.userAgent),st=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(ios&&!st)document.getElementById('ioshint').style.display='block';
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
 </body>
 </html>
